@@ -1,281 +1,269 @@
 ---
-name: global-warming-pdf
+name: universal-pdf-generator-groq
 description: >
-  Use this skill to generate a professional, multi-page PDF report on Global Warming
-  with data-driven graphics, charts, and visualizations using Python (matplotlib +
-  reportlab). Trigger this skill whenever the user asks for a climate report, global
-  warming PDF, environmental data visualization, CO2 chart PDF, temperature rise
-  document, or any PDF that combines scientific charts with written content.
-  Also trigger when user says "make a skills PDF", "PDF with graphs", "climate PDF",
-  or "global warming document with graphics". This skill handles everything: chart
-  generation, dark-themed styling, multi-page layout, tables, and final PDF output.
+  Use this skill to generate a professional, multi-page PDF report on ANY topic
+  using Python (Groq LLaMA + reportlab + matplotlib). FREE to use — no paid API needed.
+  The system generates content, scores it out of 10, auto-retries if score < 7,
+  and produces a dark-themed PDF with score chart and LLM feedback.
+  Trigger when user asks for: any topic PDF, AI-generated report, scored PDF,
+  auto-improving PDF, quality-checked document, free AI PDF.
 ---
 
-# Global Warming PDF with Graphics — Skill Guide
+# Universal AI PDF Generator (Groq) — Skill Guide
 
 ## Overview
 
-Yeh skill ek **dark-themed, professional PDF report** banati hai jisme:
-- 5 data-driven matplotlib charts hain
-- ReportLab se multi-page PDF layout hai
-- Key facts table hai
-- Solutions section hai
-- Fully automated — ek Python script se poora PDF taiyaar
+Yeh skill **kisi bhi topic** par professional PDF banati hai — bilkul FREE:
+- **Groq API** (LLaMA 3.3 70B) se content generate hota hai
+- LLM content ko **10 mein se marks deta hai**
+- Score < 7 → content **auto-improve + retry** (max 3 attempts)
+- Score >= 7 → dark-themed, multi-page **PDF ready**
+- Attempts ka **score chart + table** PDF mein hota hai
 
 ---
 
 ## Libraries Required
 
 ```bash
-pip install reportlab matplotlib numpy --break-system-packages
+pip install groq reportlab matplotlib
 ```
 
-| Library | Kaam |
-|---|---|
-| `matplotlib` | Charts aur graphs banana |
-| `reportlab` | PDF create karna (text, images, tables) |
-| `numpy` | Data calculations aur trends |
-| `io.BytesIO` | Charts ko disk pe save kiye bina memory mein rakhna |
+| Library      | Kaam                                    |
+|--------------|-----------------------------------------|
+| `groq`       | FREE LLaMA 3.3 70B API                  |
+| `reportlab`  | Professional PDF banana                 |
+| `matplotlib` | Score progress chart banana             |
 
 ---
 
-## Skill Architecture
+## Free API Setup
 
 ```
-global-warming-pdf/
-├── SKILL.md                  ← Yeh file (instructions)
-└── global_warming_pdf.py     ← Main Python script
+1. https://console.groq.com par jao
+2. Google se login karo
+3. "API Keys" → "Create API Key" → copy karo (gsk_...)
+4. PowerShell mein set karo:
+   $env:GROQ_API_KEY="gsk_xxxxxxxxxxxx"
 ```
 
-### Flow Diagram
+---
+
+## File Structure
+
+```
+GlobalWarmingProject/
+├── Pdf_generator .py    ← Main script (yahi chalao)
+├── SKILL.md             ← Yeh file
+└── OUTPUT/              ← PDF yahan banega (auto-create)
+    └── <topic>_report.pdf
+```
+
+---
+
+## Flow / Architecture
 
 ```
 START
   │
   ▼
-[Step 1] 5 Chart Functions (matplotlib)
-  │   chart_temperature_rise()   → Line chart: +1.2°C rise
-  │   chart_co2_levels()         → Area chart: 315→423 ppm
-  │   chart_sea_level()          → Line chart: +100mm rise
-  │   chart_ghg_sources()        → Pie chart: emission sectors
-  │   chart_arctic_ice()         → Trend chart: ice decline
+[User] Topic input deta hai
   │
   ▼
-[Step 2] make_chart(fig) → BytesIO
-  │   Har chart ko PNG bytes mein convert karo
-  │   Disk pe save nahi, memory mein rakho (fast!)
+[Step 1] generate_content(topic, feedback)
+  │   Groq LLaMA 3.3 70B se 600+ words report
+  │   7 sections: Intro, History, Concepts, Facts,
+  │               Applications, Current Status, Conclusion
   │
   ▼
-[Step 3] build_pdf(output_path)
-  │   ReportLab "story" list banao:
-  │   [Title, Subtitle, HR, Section, Body, Image, Caption, Table, ...]
-  │   doc.build(story) → PDF file
+[Step 2] score_content(topic, content)
+  │   LLaMA hi content judge karta hai
+  │   Returns: {"score": 1-10, "feedback": "...",
+  │             "strengths": [...], "improvements": [...]}
   │
   ▼
-OUTPUT: global_warming_report.pdf (3 pages, dark theme)
+[Step 3] Score Check
+  │   score >= 7? → PDF banana shuru
+  │   score < 7?  → feedback ke saath retry (max 3)
+  │
+  ▼
+[Step 4] build_pdf(topic, content, score, attempts)
+  │   Page 1+: Title, Score badge, Content (auto-flow)
+  │   Last Page: Score chart + Table + LLM Feedback
+  │
+  ▼
+OUTPUT: OUTPUT/<topic>_report.pdf
+```
+
+---
+
+## Terminal Output (Kya dikhega)
+
+```
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Topic: Black Holes
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Pass Score  : 7/10
+  Max Attempts: 3
+  Model       : llama-3.3-70b-versatile  (FREE)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  [1/3] Content generate ho raha hai...
+  [1/3] Scoring ho rahi hai...
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Attempt 1  —  Score: 9/10  ✓ PASS
+  Feedback: Well-structured with excellent depth...
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Score 9/10 — Pass! PDF ban rahi hai...
+
+════════════════════════════════════════════════════════
+  PDF READY   : OUTPUT/Black_Holes_report.pdf
+  Final Score : 9/10
+  Attempts    : 1
+════════════════════════════════════════════════════════
+```
+
+---
+
+## PDF Structure
+
+```
+PAGE 1+  (auto-flow — no forced page breaks)
+├── Topic Title (orange, bold, center)
+├── AI-Generated Report | Date
+├── Total Attempts | Model
+├── Quality Score: X/10 PASS/FAIL (green/red)
+├── Horizontal Rule
+└── Content sections (auto pages tak flow):
+    ├── Introduction
+    ├── Background & History
+    ├── Key Concepts
+    ├── Important Facts & Data
+    ├── Real-World Applications
+    ├── Current Status & Recent Developments
+    └── Conclusion
+
+LAST PAGE  (Quality Analysis)
+├── "Quality Analysis" heading
+├── Score Bar Chart (green=pass, red=fail, yellow=pass line)
+├── Attempts Table (Attempt | Score | Status | Feedback)
+├── LLM Evaluation
+│   ├── Strengths (green bullets)
+│   └── Areas for Improvement (yellow bullets)
+└── Footer (Groq API credit)
 ```
 
 ---
 
 ## Key Code Patterns
 
-### Pattern 1 — Chart to Memory (BytesIO)
-
+### Pattern 1 — Content auto-flow (no forced PageBreak)
 ```python
-def make_chart(fig) -> io.BytesIO:
-    buf = io.BytesIO()                        # Memory buffer banao
-    fig.savefig(buf, format='PNG', dpi=150,   # Figure PNG mein save karo
-                bbox_inches='tight',
-                facecolor=fig.get_facecolor())
-    buf.seek(0)                               # Buffer ki shuruat pe wapas jao
-    plt.close(fig)                            # Memory free karo
-    return buf                                # Buffer return karo
+# Content pages mein automatically flow karta hai
+for h, p in sections:
+    add_section(h, p)   # ReportLab khud page todta hai
+
+# Sirf Quality Analysis ke liye forced break
+story.append(PageBreak())
+story.append(Paragraph("Quality Analysis", S["section"]))
 ```
 
-**Kyun BytesIO?** — Disk pe likhne se slow hoga. Memory mein seedha pass karo ReportLab ko.
-
-### Pattern 2 — Dark Theme for Charts
-
+### Pattern 2 — Sentence-based paragraph splitting
 ```python
-fig, ax = plt.subplots(figsize=(9, 4), facecolor='#0d1117')
-ax.set_facecolor('#0d1117')          # Dark background
-ax.tick_params(colors='#aaaaaa')    # Grey tick labels
-for spine in ax.spines.values():
-    spine.set_edgecolor('#333333')  # Dark borders
+def add_section(h, p):
+    all_sentences = []
+    for line in lines:
+        parts = re.split(r'(?<=[.!?])\s+', line)
+        all_sentences.extend(parts)
+    # 3 sentences = 1 paragraph
+    for i in range(0, len(all_sentences), 3):
+        chunk = ' '.join(all_sentences[i:i+3])
+        story.append(Paragraph(chunk, body_style))
 ```
 
-### Pattern 3 — ReportLab Story List
-
+### Pattern 3 — Score retry loop
 ```python
-story = []
-story.append(Paragraph("Title", title_style))   # Text add karo
-story.append(Spacer(1, 0.3*inch))               # Space add karo
-story.append(Image(buf, width=16*cm, height=7*cm))  # Chart add karo
-story.append(Table(data, style=table_style))    # Table add karo
-story.append(PageBreak())                       # Naya page
-doc.build(story)                                # PDF banao!
+for attempt in range(1, MAX_ATTEMPTS + 1):
+    content  = generate_content(client, topic, prev_feedback)
+    result   = score_content(client, topic, content)
+    score    = result["score"]
+
+    if score >= PASS_SCORE:   # 7
+        build_pdf(...)
+        break
+    else:
+        prev_feedback = result["feedback"]  # Next attempt ko pass karo
 ```
 
-### Pattern 4 — Custom Paragraph Styles
-
+### Pattern 4 — Dark background on every page
 ```python
-title_style = ParagraphStyle(
-    'CustomTitle',
-    fontSize=26,
-    textColor=colors.HexColor('#ff4444'),  # Lal rang
-    alignment=TA_CENTER,
-    fontName='Helvetica-Bold',
-)
+def draw_bg(canvas, doc):
+    canvas.setFillColor(colors.HexColor("#0d1117"))
+    canvas.rect(0, 0, A4[0], A4[1], fill=1, stroke=0)
 ```
 
 ---
 
-## Charts Explained (Hinglish)
-
-### Chart 1 — Temperature Rise (Line Chart)
-```
-Data:   1880 se 2023 tak temperature anomaly
-X-axis: Year (Saal)
-Y-axis: °C anomaly (0 se upar = garam, neeche = thanda)
-Color:  Lal = warm years, Neela = cool years
-Key:    +1.2°C today visible hai clearly
-```
-
-### Chart 2 — CO2 Levels (Area Chart)
-```
-Data:   1960 se 2023 tak CO2 ppm
-X-axis: Year
-Y-axis: Parts per million (ppm)
-Color:  Orange fill
-Key:    420 ppm danger line dotted red mein
-```
-
-### Chart 3 — Sea Level (Line + Fill)
-```
-Data:   1993 se 2023 tak satellite altimetry data
-X-axis: Year
-Y-axis: mm rise from 1993 baseline
-Color:  Blue fill
-Key:    ~100mm total rise dikhata hai
-```
-
-### Chart 4 — GHG Sources (Pie Chart)
-```
-Sectors: Energy 34%, Industry 24%, Transport 16%,
-         Agriculture 11%, Buildings 6%, Other 9%
-Colors:  Alag alag bright colors har sector ke liye
-```
-
-### Chart 5 — Arctic Ice (Trend Line)
-```
-Data:   1979 se 2023 September minimum ice extent
-X-axis: Year
-Y-axis: Million km²
-Key:    Red dashed trend line — clearly -13%/decade
-```
-
----
-
-## PDF Structure (3 Pages)
-
-```
-PAGE 1
-├── 🌍 Title: GLOBAL WARMING
-├── Subtitle + HR line
-├── Introduction paragraph
-├── Section: Rising Global Temperatures
-├── Body text
-└── Chart 1 (Temperature) + Caption
-
-PAGE 2
-├── Section: CO2 Concentration
-├── Body text + Chart 2
-├── [PAGE BREAK]
-├── Section: Sea Level Rise
-├── Body text + Chart 3
-├── Section: GHG Sources (Pie)
-└── Body text + Chart 4
-
-PAGE 3
-├── [PAGE BREAK]
-├── Section: Arctic Ice Decline
-├── Body text + Chart 5
-├── Key Facts Table (6 rows, dark styled)
-├── HR line
-├── What Can We Do? (6 bullet solutions)
-└── Footer (sources, credits)
-```
-
----
-
-## Table Styling
+## CONFIG (Script ke top mein)
 
 ```python
-TableStyle([
-    ('BACKGROUND', (0,0), (-1,0), colors.HexColor('#cc2200')),  # Header lal
-    ('TEXTCOLOR',  (0,0), (-1,0), colors.white),
-    ('ROWBACKGROUNDS', (0,1), (-1,-1),
-        [colors.HexColor('#1a1a2e'), colors.HexColor('#16213e')]),  # Zebra rows
-    ('GRID', (0,0), (-1,-1), 0.5, colors.HexColor('#333355')),
-])
+MAX_ATTEMPTS = 3       # Kitni baar retry
+PASS_SCORE   = 7       # Minimum passing score
+MODEL        = "llama-3.3-70b-versatile"  # Groq FREE model
+OUTPUT_DIR   = "OUTPUT"  # PDF save location
 ```
 
 ---
 
-## Output
+## Usage Commands
 
-```
-File:   global_warming_report.pdf
-Pages:  3
-Size:   A4 (210 × 297 mm)
-Theme:  Dark (navy/black background, colored accents)
-Charts: 5 matplotlib graphics
-Table:  1 key facts table
-```
+```powershell
+# Interactive mode
+python "Pdf_generator .py"
 
----
+# Direct topic
+python "Pdf_generator .py" --topic "Black Holes"
 
-## Common Customizations
+# Custom pass score
+python "Pdf_generator .py" --topic "Mughal Empire" --pass-score 8
 
-### Alag topic ke liye use karna ho toh:
-1. Chart functions mein data replace karo
-2. `body_style` text update karo
-3. Table rows badlo
-4. Title change karo
-
-### Colors change karne ke liye:
-```python
-# Accent color
-colors.HexColor('#ff4444')  # Lal → apna rang daalo
-
-# Background
-facecolor='#0d1117'         # Dark navy → koi bhi hex code
-```
-
-### Page size change:
-```python
-from reportlab.lib.pagesizes import A4, letter, A3
-doc = SimpleDocTemplate("out.pdf", pagesize=A3)  # A3 bada page
+# Max attempts badlo
+python "Pdf_generator .py" --topic "AI" --max-attempts 5
 ```
 
 ---
 
-## Run Karo
+## Topic Ideas
 
-```bash
-python global_warming_pdf.py
-# Output: /mnt/user-data/outputs/global_warming_report.pdf
-```
+| Category    | Topics                                          |
+|-------------|-------------------------------------------------|
+| Science     | Black Holes, Quantum Physics, DNA, Climate      |
+| History     | Mughal Empire, WW2, Ancient Egypt               |
+| Technology  | Artificial Intelligence, Blockchain, EVs        |
+| Health      | Human Brain, Cancer Research, Yoga              |
+| Finance     | Stock Market, Cryptocurrency, Startups          |
 
 ---
 
-## Dependencies Summary
+## Common Issues & Fixes
+
+| Problem | Fix |
+|---------|-----|
+| `GROQ_API_KEY not set` | `$env:GROQ_API_KEY="gsk_..."` |
+| `ModuleNotFoundError` | `pip install groq reportlab matplotlib` |
+| Score always < 7 | `--pass-score 6` ya `--max-attempts 5` |
+| PDF blank space | Content auto-flows, forced PageBreak sirf Quality Analysis ke liye |
+
+---
+
+## Dependencies
 
 ```
 Python 3.8+
-├── matplotlib >= 3.5
+├── groq >= 0.5
 ├── reportlab >= 3.6
-└── numpy >= 1.21
+└── matplotlib >= 3.5
 ```
 
-*Sources: NASA GISS, NOAA, NSIDC, IEA, Our World in Data*
+*Free API: https://console.groq.com | Model: LLaMA 3.3 70B Versatile*
